@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BC's Biggest Holi Festival</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'Montserrat', sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 0%   0%,   #ff4500 0%, transparent 55%),
+    radial-gradient(ellipse 60% 70% at 100% 0%,   #ff1f8e 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 50%  40%,  #ffd000 0%, transparent 55%),
+    radial-gradient(ellipse 60% 60% at 0%   100%, #00d4b0 0%, transparent 55%),
+    radial-gradient(ellipse 70% 60% at 100% 90%,  #9b00ff 0%, transparent 55%),
+    radial-gradient(ellipse 50% 50% at 55%  75%,  #ff6200 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 20%  60%,  #ff007f 0%, transparent 50%);
+  background-color:#1c0408;
+}
+
+body::before {
+  content:'';
+  position:fixed;
+  inset:-60px;
+  z-index:0;
+  background:inherit;
+  filter:blur(55px) saturate(2.2) brightness(0.72);
+}
+
+.orbs { position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+
+.orb {
+  position:absolute;
+  border-radius:50%;
+  mix-blend-mode:screen;
+  filter:blur(80px);
+  opacity:0.7;
+  animation:drift var(--dur,14s) ease-in-out infinite alternate;
+}
+
+.orb1 { width:600px;height:600px;background:#ff4400;top:-15%;left:-10%;   --dur:13s; }
+.orb2 { width:500px;height:500px;background:#ff0080;top:5%;  right:-8%;   --dur:17s; animation-delay:-4s; }
+.orb3 { width:700px;height:500px;background:#ffd000;top:35%; left:20%;    --dur:20s; animation-delay:-8s; opacity:0.5; }
+.orb4 { width:550px;height:550px;background:#00e5c8;bottom:-10%;left:-5%; --dur:15s; animation-delay:-2s; }
+.orb5 { width:480px;height:480px;background:#8f00ff;bottom:0; right:-5%;  --dur:18s; animation-delay:-6s; }
+.orb6 { width:350px;height:350px;background:#ff6600;top:55%;  left:45%;   --dur:11s; animation-delay:-3s; opacity:0.55; }
+
+@keyframes drift {
+  0%   { transform:translate(0,0)   scale(1); }
+  50%  { transform:translate(40px,-50px) scale(1.1); }
+  100% { transform:translate(-30px,35px) scale(0.92); }
+}
+
+.glass-overlay { position:fixed; inset:0; z-index:2; background:rgba(10,2,8,0.18); pointer-events:none; }
+
+/* ── TOP BAR ── */
+.topbar {
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 18px;
+  background:rgba(8,2,12,0.72);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.12);
+}
+
+.topbar-ig, .topbar-wa {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+  color:#fff;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.5px;
+  transition:opacity 0.22s;
+}
+.topbar-ig:hover, .topbar-wa:hover { opacity:0.75; }
+
+.topbar-ig svg, .topbar-wa svg { width:30px; height:30px; flex-shrink:0; }
+
+.topbar-ig-label { display:none; }
+.topbar-wa-label { display:none; }
+
+.topbar-center {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+
+@media(min-width:480px){
+  .topbar-ig-label, .topbar-wa-label { display:inline; }
+}
+
+/* PAGE */
+.page {
+  position:relative;
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:130px 16px 60px;
+}
+
+/* GLASS CARD */
+.card {
+  width:100%;
+  background:rgba(8,2,12,0.58);
+  backdrop-filter:blur(32px) saturate(1.6);
+  -webkit-backdrop-filter:blur(32px) saturate(1.6);
+  border:1px solid rgba(255,255,255,0.22);
+  border-radius:28px;
+  box-shadow:
+    0 8px 40px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.18),
+    inset 0 -1px 0 rgba(0,0,0,0.3);
+  overflow:hidden;
+}
+
+.card-hero  { max-width:540px; }
+.card-wide  { max-width:880px; }
+.card-full  { max-width:920px; }
+
+.card-body    { padding:28px 28px 32px; }
+.card-body-lg { padding:40px 38px; }
+
+/* RAINBOW BAR */
+.rainbow {
+  width:100%; max-width:920px;
+  height:4px; border-radius:2px;
+  margin:26px 0;
+  background:linear-gradient(90deg,#ff4500,#ff9900,#ffe000,#00e676,#00b0ff,#d500f9,#ff4081,#ff4500);
+  background-size:300%;
+  animation:rainbowScroll 4s linear infinite;
+}
+@keyframes rainbowScroll { to { background-position:300% 0; } }
+
+/* SECTION TITLE */
+.sec-title {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(24px,5.5vw,46px);
+  letter-spacing:6px;
+  color:#fff;
+  text-align:center;
+  margin-bottom:24px;
+  text-shadow:0 2px 12px rgba(0,0,0,0.9), 0 0 40px rgba(255,200,80,0.4);
+}
+
+/* ── HERO ── */
+.hero-photo-box {
+  width:100%;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 10%, rgba(255,200,0,0.6) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 20% 60%, rgba(255,60,0,0.55) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 50% at 80% 70%, rgba(160,0,255,0.45) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 50% 90%, rgba(0,220,180,0.4) 0%, transparent 55%),
+    linear-gradient(180deg, #1a0010 0%, #3d1500 40%, #1a0030 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.hero-photo-box img {
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:contain;
+  object-position:center;
+}
+
+.photo-badge {
+  display:none;
+}
+
+/* Brand name */
+.brand-name {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(28px,8vw,52px);
+  letter-spacing:5px;
+  background:linear-gradient(135deg,#ffd000,#ff5500,#ff1493);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  text-align:center;
+  line-height:1;
+  padding:18px 0 6px;
+  filter:drop-shadow(0 2px 16px rgba(255,100,0,0.6));
+}
+
+.brand-sub {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(14px,3.5vw,22px);
+  letter-spacing:4px;
+  color:rgba(255,255,255,0.85);
+  text-align:center;
+  margin-bottom:20px;
+  text-shadow:0 1px 8px rgba(0,0,0,0.7);
+}
+
+/* ── SECTION HEADING ── */
+.section-heading-text {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(36px,9vw,72px);
+  letter-spacing:4px;
+  color:#ffd000;
+  text-align:center;
+  margin-bottom:22px;
+  line-height:1.08;
+  text-shadow:0 2px 18px rgba(255,180,0,0.35);
+}
+.section-heading-text .holi-word {
+  color:#ff3300;
+  -webkit-text-fill-color:#ff3300;
+}
+
+/* BUTTONS */
+.btn-wrap { display:flex; flex-direction:column; gap:10px; }
+
+.btn-main {
+  display:block;
+  width:100%;
+  padding:16px 20px;
+  background:linear-gradient(135deg,#e8005a 0%,#ff3385 100%);
+  color:#fff;
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(11px,2.8vw,13.5px);
+  font-weight:800;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+  text-decoration:none;
+  text-align:center;
+  border-radius:50px;
+  line-height:1.45;
+  transition:all 0.28s;
+  box-shadow:0 4px 22px rgba(232,0,90,0.5);
+  border:1px solid rgba(255,255,255,0.15);
+  cursor:pointer;
+}
+
+.btn-main:hover {
+  transform:translateY(-2px) scale(1.015);
+  box-shadow:0 8px 32px rgba(232,0,90,0.75);
+  background:linear-gradient(135deg,#ff0066 0%,#ff55a0 100%);
+}
+
+/* Golden Yellow - Tickets */
+.btn-tickets {
+  background:linear-gradient(135deg,#c8860a 0%,#ffd000 50%,#ffb300 100%);
+  color:#1a0800;
+  box-shadow:0 4px 22px rgba(255,200,0,0.55);
+  border:1px solid rgba(255,230,100,0.3);
+}
+.btn-tickets:hover {
+  background:linear-gradient(135deg,#e09800 0%,#ffe033 50%,#ffc300 100%);
+  box-shadow:0 8px 32px rgba(255,200,0,0.75);
+  transform:translateY(-2px) scale(1.015);
+}
+
+/* VIP - deep magenta/pink from poster */
+.btn-vip {
+  background:linear-gradient(135deg,#c2006b 0%,#ff2d78 50%,#ff1493 100%);
+  color:#fff;
+  box-shadow:0 4px 22px rgba(255,20,147,0.5);
+  border:1px solid rgba(255,100,180,0.25);
+}
+.btn-vip:hover {
+  background:linear-gradient(135deg,#e0007a 0%,#ff4d90 50%,#ff33aa 100%);
+  box-shadow:0 8px 32px rgba(255,20,147,0.75);
+  transform:translateY(-2px) scale(1.015);
+}
+
+/* Sponsor - orange/red from poster */
+.btn-sponsor {
+  background:linear-gradient(135deg,#c44000 0%,#ff6b00 50%,#ff8c00 100%);
+  color:#fff;
+  box-shadow:0 4px 22px rgba(255,107,0,0.5);
+  border:1px solid rgba(255,160,60,0.25);
+}
+.btn-sponsor:hover {
+  background:linear-gradient(135deg,#dd5000 0%,#ff7f00 50%,#ffa000 100%);
+  box-shadow:0 8px 32px rgba(255,107,0,0.75);
+  transform:translateY(-2px) scale(1.015);
+}
+
+/* ── EVENTBRITE MODAL ── */
+.eb-overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.95);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  z-index:9999;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  animation:fadeIn 0.3s ease;
+}
+.eb-overlay.open { display:flex; }
+
+@keyframes fadeIn {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+
+.eb-box {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(255,69,0,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 50% at 80% 20%, rgba(255,31,142,0.12) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 60% at 50% 80%, rgba(155,0,255,0.1) 0%, transparent 50%),
+    linear-gradient(180deg, #0a0208 0%, #1a0410 100%);
+  border:2px solid rgba(255,210,0,0.4);
+  border-radius:0;
+  padding:0;
+  width:100%;
+  height:100vh;
+  max-width:100%;
+  max-height:100vh;
+  overflow-y:auto;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  box-shadow:
+    inset 0 1px 0 rgba(255,210,0,0.2),
+    inset 0 -1px 0 rgba(255,210,0,0.15);
+}
+
+.eb-close {
+  position:fixed;
+  top:20px;
+  right:20px;
+  background:#1a0008;
+  border:3px solid #ffd000;
+  border-radius:50%;
+  width:60px;
+  height:60px;
+  color:#ffd000;
+  font-size:36px;
+  font-weight:700;
+  cursor:pointer;
+  line-height:1;
+  transition:all 0.3s;
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+  z-index:99999;
+  box-shadow:0 0 30px rgba(255,210,0,0.8), 0 4px 20px rgba(0,0,0,0.9);
+  pointer-events:auto;
+}
+
+.eb-back-btn {
+  position:sticky;
+  top:0;
+  left:0;
+  width:100%;
+  background:linear-gradient(135deg,#ffd000,#ff5500);
+  border:none;
+  border-bottom:3px solid rgba(255,255,255,0.3);
+  padding:18px 20px;
+  color:#1a0008;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(20px,4vw,28px);
+  font-weight:900;
+  letter-spacing:3px;
+  cursor:pointer;
+  transition:all 0.3s;
+  text-align:center;
+  z-index:100;
+  box-shadow:0 4px 20px rgba(0,0,0,0.5);
+}
+
+.eb-back-btn:hover {
+  background:linear-gradient(135deg,#ffe033,#ff6600);
+  transform:scale(1.02);
+  box-shadow:0 6px 30px rgba(255,210,0,0.6);
+}
+
+.eb-close:hover {
+  background:#ffd000;
+  border-color:#fff;
+  color:#1a0008;
+  transform:scale(1.1);
+  box-shadow:0 0 40px rgba(255,210,0,1), 0 6px 30px rgba(255,210,0,0.6);
+}
+
+.eb-title {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(32px,6vw,56px);
+  letter-spacing:6px;
+  background:linear-gradient(135deg,#ffd000,#ff5500,#ff1493);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  text-align:center;
+  padding:40px 20px 30px;
+  margin:0;
+  filter:drop-shadow(0 2px 16px rgba(255,100,0,0.4));
+  border-bottom:1px solid rgba(255,210,0,0.2);
+}
+
+.eb-title-close {
+  position:absolute;
+  top:50%;
+  right:20px;
+  transform:translateY(-50%);
+  background:#1a0008;
+  border:2px solid #ffd000;
+  border-radius:50%;
+  width:45px;
+  height:45px;
+  color:#ffd000;
+  font-size:28px;
+  font-weight:700;
+  cursor:pointer;
+  line-height:1;
+  transition:all 0.3s;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 20px rgba(255,210,0,0.6), 0 2px 12px rgba(0,0,0,0.8);
+}
+
+.eb-title-close:hover {
+  background:#ffd000;
+  border-color:#fff;
+  color:#1a0008;
+  transform:translateY(-50%) scale(1.1);
+  box-shadow:0 0 30px rgba(255,210,0,1), 0 4px 20px rgba(255,210,0,0.6);
+}
+
+#eventbrite-widget-container-1983417266436 {
+  flex:1;
+  min-height:500px;
+  padding:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+@media(max-width:768px){
+  .eb-close {
+    top:15px;
+    right:15px;
+    width:55px;
+    height:55px;
+    font-size:32px;
+  }
+  .eb-title {
+    font-size:clamp(28px,7vw,42px);
+    padding:30px 15px 20px;
+  }
+  .eb-title-close {
+    width:38px;
+    height:38px;
+    font-size:24px;
+    right:15px;
+  }
+  #eventbrite-widget-container-1983417266436 {
+    padding:15px;
+  }
+}
+
+/* ── DESCRIPTION ── */
+.desc-big {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(22px,5vw,42px);
+  letter-spacing:4px;
+  color:#ffd000;
+  text-align:center;
+  margin-bottom:24px;
+  text-shadow:0 2px 12px rgba(0,0,0,0.9), 0 0 30px rgba(255,210,0,0.5);
+  line-height:1.2;
+}
+
+.highlights {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:12px;
+  margin-bottom:24px;
+}
+
+.hl-item {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 16px;
+  background:rgba(0,0,0,0.35);
+  border:1px solid rgba(255,255,255,0.18);
+  border-radius:14px;
+  transition:all 0.28s;
+}
+
+.hl-item:hover { background:rgba(0,0,0,0.5); border-color:rgba(255,210,0,0.4); }
+
+.hl-icon { font-size:22px; flex-shrink:0; }
+
+.hl-text {
+  font-size:clamp(12px,2vw,14px);
+  font-weight:700;
+  color:#ffffff;
+  line-height:1.4;
+  letter-spacing:0.5px;
+  text-shadow:0 1px 6px rgba(0,0,0,0.8);
+}
+
+.venue-banner {
+  background: #FFD700;
+  border-radius: 40px;
+  padding: 14px 24px;
+  margin: 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+}
+
+.venue-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.venue-content {
+  flex: 1;
+}
+
+.venue-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(16px, 3.5vw, 22px);
+  font-weight: 700;
+  color: #C41E3A;
+  letter-spacing: 1.5px;
+  line-height: 1.1;
+  margin-bottom: 2px;
+}
+
+.venue-address {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(11px, 2vw, 14px);
+  font-weight: 600;
+  color: #8B4513;
+  letter-spacing: 0.5px;
+}
+
+.info-block {
+  background:rgba(0,0,0,0.45);
+  border:1px solid rgba(255,210,0,0.35);
+  border-radius:16px;
+  padding:20px 22px;
+  margin-bottom:20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.info-row {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  font-size:clamp(13px,2vw,15px);
+  color:#ffffff;
+  line-height:1.6;
+  text-shadow:0 1px 6px rgba(0,0,0,0.8);
+}
+
+.info-row .ico { font-size:18px; flex-shrink:0; margin-top:1px; }
+.info-row strong { color:#ffd000; }
+
+.badges {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  margin:16px 0;
+}
+
+.badge {
+  padding:7px 16px;
+  border-radius:50px;
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+
+.badge-red   { background:rgba(232,0,90,0.25);  border:1px solid rgba(232,0,90,0.5);  color:#ff6bab; }
+.badge-gold  { background:rgba(255,210,0,0.18); border:1px solid rgba(255,210,0,0.45); color:#ffd000; }
+.badge-teal  { background:rgba(0,229,200,0.18); border:1px solid rgba(0,229,200,0.4); color:#00e5c8; }
+
+.contact-box {
+  text-align:center;
+  padding:16px;
+  background:rgba(0,0,0,0.4);
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.15);
+  margin-top:10px;
+}
+
+.contact-box p {
+  font-size:clamp(13px,2vw,15px);
+  color:#ffffff;
+  line-height:1.9;
+  text-shadow:0 1px 6px rgba(0,0,0,0.8);
+}
+
+.contact-box a { color:#ffd000; text-decoration:none; font-weight:700; }
+.contact-box a:hover { color:#fff; }
+
+.cta-tagline {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(20px,5vw,38px);
+  letter-spacing:5px;
+  background:linear-gradient(135deg,#ffd000,#ff5500,#ff1493);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  text-align:center;
+  margin:20px 0 8px;
+  filter:drop-shadow(0 2px 10px rgba(255,100,0,0.35));
+}
+
+/* ── EXPECT GRID ── */
+.expect-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:14px;
+}
+
+.exp-card {
+  padding:26px 18px;
+  text-align:center;
+  background:rgba(0,0,0,0.38);
+  border:1px solid rgba(255,255,255,0.16);
+  border-radius:18px;
+  transition:all 0.28s;
+}
+
+.exp-card:hover { background:rgba(0,0,0,0.55); transform:translateY(-5px); border-color:rgba(255,210,0,0.4); }
+
+.exp-icon { font-size:36px; display:block; margin-bottom:10px; }
+.exp-title { font-family:'Bebas Neue',sans-serif; font-size:20px; letter-spacing:3px; color:#ffd000; margin-bottom:8px; text-shadow:0 1px 8px rgba(0,0,0,0.7); }
+.exp-desc  { font-size:13px; color:#ffffff; line-height:1.7; text-shadow:0 1px 6px rgba(0,0,0,0.8); font-weight:500; }
+
+/* ── SLIDER ── */
+.slider-wrap { overflow:hidden; border-radius:0; position:relative; }
+
+.slider-track {
+  display:flex;
+  transition:transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+.slide {
+  min-width:100%;
+  aspect-ratio:1/1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.sl1{background:linear-gradient(135deg,#ff4500,#ffd000,#ff1493);}
+.sl2{background:linear-gradient(135deg,#9b00ff,#ff1493,#ff6600);}
+.sl3{background:linear-gradient(135deg,#00e5c8,#1b5e20,#ffd000);}
+.sl4{background:linear-gradient(135deg,#e8005a,#9b00ff,#00c8a0);}
+.sl5{background:linear-gradient(135deg,#ff7700,#ff1493,#8f00ff);}
+
+.slide-inner {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(22px,5vw,48px);
+  letter-spacing:4px;
+  color:#fff;
+  text-shadow:0 4px 28px rgba(0,0,0,0.45);
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  padding:20px;
+}
+
+.slide-inner span { font-size:clamp(36px,7vw,66px); }
+
+.slide-cap {
+  position:absolute;
+  bottom:0;left:0;right:0;
+  padding:38px 20px 16px;
+  background:linear-gradient(0deg,rgba(0,0,0,0.68) 0%,transparent 100%);
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(13px,2.5vw,20px);
+  letter-spacing:3px;
+  color:#fff;
+}
+
+.sl-controls { display:flex; align-items:center; justify-content:center; gap:14px; padding:18px 0 4px; }
+
+.sl-btn {
+  width:42px;height:42px;
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.22);
+  border-radius:50%;
+  color:#fff;
+  font-size:17px;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.28s;
+  flex-shrink:0;
+}
+
+.sl-btn:hover { background:linear-gradient(135deg,#e8005a,#ff5500); border-color:transparent; transform:scale(1.12); }
+
+.sl-dots { display:flex;gap:8px; }
+
+.dot {
+  width:8px;height:8px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.28);
+  border:none;cursor:pointer;
+  transition:all 0.28s;
+}
+
+.dot.on { background:#ffd000; transform:scale(1.4); }
+
+/* ── FAQ ── */
+.faq-item { border-bottom:1px solid rgba(255,255,255,0.15); }
+.faq-item:last-child { border-bottom:none; }
+
+.faq-q {
+  width:100%; background:none; border:none;
+  color:#ffffff; text-align:left;
+  padding:20px 0;
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(13px,2.5vw,15.5px);
+  font-weight:700; cursor:pointer;
+  display:flex; justify-content:space-between; align-items:center;
+  gap:12px; line-height:1.4;
+  transition:color 0.25s;
+  text-shadow:0 1px 6px rgba(0,0,0,0.9);
+}
+
+.faq-q:hover { color:#ffd000; }
+
+.faq-ico { font-size:22px; color:#ff5500; flex-shrink:0; transition:transform 0.38s; line-height:1; }
+.faq-item.open .faq-ico { transform:rotate(45deg); }
+
+.faq-a {
+  max-height:0; overflow:hidden;
+  transition:max-height 0.42s ease, padding 0.28s;
+  font-size:clamp(13px,2vw,15px);
+  line-height:1.9;
+  color:#ffffff;
+  font-weight:500;
+  text-shadow:0 1px 6px rgba(0,0,0,0.7);
+}
+
+.faq-item.open .faq-a { max-height:280px; padding-bottom:20px; }
+
+/* ── FOOTER ── */
+.footer-logo {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(28px,7vw,56px);
+  letter-spacing:5px;
+  background:linear-gradient(135deg,#ffd000,#ff5500,#ff1493);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  text-align:center;
+  margin-bottom:6px;
+  line-height:1;
+}
+
+.footer-sub {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(12px,3vw,20px);
+  letter-spacing:4px;
+  color:rgba(255,255,255,0.80);
+  text-align:center;
+  margin-bottom:20px;
+  text-shadow:0 1px 8px rgba(0,0,0,0.7);
+}
+
+.footer-links { display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:20px; }
+
+.f-link {
+  color:#ffd000;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  padding:8px 16px;
+  background:rgba(0,0,0,0.35);
+  border:1px solid rgba(255,210,0,0.4);
+  border-radius:50px;
+  transition:all 0.28s;
+}
+
+.f-link:hover { background:rgba(255,210,0,0.22);color:#fff; }
+
+.footer-copy { font-size:12px; color:rgba(255,255,255,0.75); letter-spacing:1px; text-align:center; line-height:1.8; text-shadow:0 1px 6px rgba(0,0,0,0.8); }
+
+/* ── FLOATING BUY TICKETS BUTTON ── */
+.floating-ticket-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 9998;
+  padding: 18px 28px;
+  background: linear-gradient(135deg, #c8860a 0%, #ffd000 50%, #ffb300 100%);
+  color: #1a0800;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 6px 30px rgba(255, 200, 0, 0.7), 0 0 20px rgba(255, 210, 0, 0.5);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.floating-ticket-btn:hover {
+  background: linear-gradient(135deg, #e09800 0%, #ffe033 50%, #ffc300 100%);
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 40px rgba(255, 200, 0, 0.9), 0 0 30px rgba(255, 210, 0, 0.7);
+}
+
+.floating-ticket-btn:active {
+  transform: translateY(-2px) scale(1.02);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 6px 30px rgba(255, 200, 0, 0.7), 0 0 20px rgba(255, 210, 0, 0.5);
+  }
+  50% {
+    box-shadow: 0 6px 35px rgba(255, 200, 0, 0.9), 0 0 30px rgba(255, 210, 0, 0.7);
+  }
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .card-body-lg { padding:24px 20px 28px; }
+  .floating-ticket-btn {
+    bottom: 20px;
+    right: 20px;
+    padding: 14px 20px;
+    font-size: 13px;
+  }
+}
+
+@media(max-width:600px){
+  .card-body, .card-body-lg { padding:20px 16px 24px; }
+  .highlights { grid-template-columns:1fr 1fr; }
+  .expect-grid { grid-template-columns:1fr 1fr; }
+  .badges { flex-direction:column; align-items:center; }
+  .page { padding:90px 12px 48px; }
+  .floating-ticket-btn {
+    bottom: 15px;
+    right: 15px;
+    padding: 12px 18px;
+    font-size: 12px;
+    gap: 8px;
+  }
+}
+
+@media(max-width:400px){
+  .highlights { grid-template-columns:1fr; }
+  .expect-grid { grid-template-columns:1fr; }
+  .card-body, .card-body-lg { padding:16px 14px 20px; }
+  .floating-ticket-btn {
+    bottom: 12px;
+    right: 12px;
+    padding: 10px 16px;
+    font-size: 11px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="orb orb4"></div>
+  <div class="orb orb5"></div>
+  <div class="orb orb6"></div>
+</div>
+<div class="glass-overlay"></div>
+
+<!-- ══ FLOATING BUY TICKETS BUTTON ══ -->
+<button class="floating-ticket-btn" onclick="openEB()" aria-label="Buy Tickets">
+  🎟 BUY TICKETS
+</button>
+
+<!-- ══ TOP BAR ══ -->
+<header class="topbar">
+  <!-- Instagram Left -->
+  <a href="https://www.instagram.com/chandigarhclubnight/" target="_blank" rel="noopener" class="topbar-ig" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="ig1" cx="30%" cy="107%" r="150%">
+          <stop offset="0%" stop-color="#fdf497"/>
+          <stop offset="5%" stop-color="#fdf497"/>
+          <stop offset="45%" stop-color="#fd5949"/>
+          <stop offset="60%" stop-color="#d6249f"/>
+          <stop offset="90%" stop-color="#285AEB"/>
+        </radialGradient>
+        <linearGradient id="ig1-linear" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#515BD4"/>
+          <stop offset="25%" stop-color="#8134AF"/>
+          <stop offset="50%" stop-color="#DD2A7B"/>
+          <stop offset="75%" stop-color="#F58529"/>
+          <stop offset="100%" stop-color="#FEDA77"/>
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="20" height="20" rx="5.5" ry="5.5" fill="url(#ig1-linear)"/>
+      <path d="M16 3H8C5.24 3 3 5.24 3 8v8c0 2.76 2.24 5 5 5h8c2.76 0 5-2.24 5-5V8c0-2.76-2.24-5-5-5zm3.5 13c0 1.93-1.57 3.5-3.5 3.5H8c-1.93 0-3.5-1.57-3.5-3.5V8c0-1.93 1.57-3.5 3.5-3.5h8c1.93 0 3.5 1.57 3.5 3.5v8z" fill="#fff"/>
+      <circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="16.5" cy="7.5" r="0.9" fill="#fff"/>
+    </svg>
+    <span class="topbar-ig-label">@ChandigarhClubNight</span>
+  </a>
+
+  <!-- Center Logo -->
+  <div class="topbar-center">
+    <img src="navimage.png" alt="BC's Biggest Holi Festival" style="height: 60px; width: auto; object-fit: contain;" />
+  </div>
+
+  <!-- WhatsApp Right -->
+  <a href="https://wa.me/message/3YAWKNPJXAUIO1" target="_blank" rel="noopener" class="topbar-wa" aria-label="WhatsApp">
+    <span class="topbar-wa-label">WhatsApp Us</span>
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="10" fill="#25D366"/>
+      <path fill="#fff" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.46-.01z"/>
+    </svg>
+  </a>
+</header>
+
+<div class="page">
+
+  <!-- ══ HERO CARD ══ -->
+  <div class="card card-hero">
+    <div class="hero-photo-box">
+      <img src="heromain.jpeg" alt="BC's Biggest Holi Fest 2026"/>
+    </div>
+
+    <div class="card-body">
+      <div class="brand-sub" style="color: #fff; font-weight: 900; font-size: clamp(20px, 5vw, 36px);">BC'S BIGGEST <span style="color: #FFD700;">HOLI FESTIVAL</span></div>
+       <div class="btn-wrap">
+
+        <!-- Button 1: Tickets - Golden Yellow - Opens Eventbrite modal -->
+        <button class="btn-main btn-tickets" onclick="openEB()">
+          🎟 TICKETS — APRIL 4 SAT 10AM-5PM
+        </button>
+
+        <!-- Button 2: VIP Table - Pink/Magenta from poster -->
+        <a href="https://wa.me/message/KCKSTOYPNPJMM1" target="_blank" class="btn-main btn-vip">
+          🥂 BOOK YOUR VIP TABLE NOW
+        </a>
+
+        <!-- Button 3: Sponsor - Orange from poster -->
+        <a href="tel:+17783856909" class="btn-main btn-sponsor">
+          📞 BECOME A SPONSOR
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="rainbow"></div>
+
+
+  <!-- ══ EVENTBRITE MODAL ══ -->
+  <div class="eb-overlay" id="ebOverlay" onclick="closeEB(event)">
+    <button class="eb-close" onclick="forceClose()" aria-label="Close">✕</button>
+    <div class="eb-box">
+      <button class="eb-back-btn" onclick="forceClose()" aria-label="Go Back">
+        ← BACK
+      </button>
+      <div style="position: relative;">
+        <div class="eb-title">🎟 GET YOUR TICKETS</div>
+        <button class="eb-title-close" onclick="forceClose()" aria-label="Close and go back">✕</button>
+      </div>
+      <div id="eventbrite-widget-container-1983417266436"></div>
+    </div>
+  </div>
+
+
+  <!-- ══ DESCRIPTION CARD ══ -->
+  <div class="card card-wide" style="width:100%;">
+    <div class="card-body-lg">
+
+     <div class="sec-title">WHAT TO EXPECT</div>
+
+      <div class="highlights">
+        <div class="hl-item"><span class="hl-icon">👥</span><div class="hl-text">5,000+ People Festival Experience</div></div>
+        <div class="hl-item"><span class="hl-icon">🎧</span><div class="hl-text">8 DJs, Artists from 3 Major Provinces</div></div>
+        <div class="hl-item"><span class="hl-icon">🎤</span><div class="hl-text">1 Massive Festival Stage</div></div>
+        <div class="hl-item"><span class="hl-icon">✨</span><div class="hl-text">Premium Venue • Effortless Parking</div></div>
+        <div class="hl-item"><span class="hl-icon">🎨</span><div class="hl-text">Herbal Holi Colors, Color Blasters</div></div>
+        <div class="hl-item"><span class="hl-icon">🍴</span><div class="hl-text">Bar + Thandai + Food Trucks</div></div>
+      </div>
+
+      <div class="venue-banner">
+        <div class="venue-icon">📍</div>
+        <div class="venue-content">
+          <div class="venue-name">WESTFIELD COUNTRY CLUB</div>
+          <div class="venue-address">7778 152 ST, SURREY, BC V3S 3M4</div>
+          <div style="text-align: left;">
+            <a href="https://www.google.com/maps/place/Westfield+Country+Club/@49.1440446,-122.8020193,17z/data=!3m1!4b1!4m16!1m9!4m8!1m0!1m6!1m2!1s0x5485da0fad954bab:0x99d867e0d974cddd!2sWestfield+Country+Club,+7778+152+St,+Surrey,+BC+V3S+3M4,+Canada!2m2!1d-122.7994444!2d49.1440446!3m5!1s0x5485da0fad954bab:0x99d867e0d974cddd!8m2!3d49.1440446!4d-122.7994444!16s%2Fg%2F1tcyrj8x?hl=en-in&authuser=1&entry=ttu&g_ep=EgoyMDI2MDMwNC4xIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" style="display: inline-block; margin-top: 8px; color: #C41E3A; font-weight: 700; font-size: clamp(12px, 2.2vw, 15px); text-decoration: underline; letter-spacing: 0.5px;"> (Get Directions) </a>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="badges">
+        <span class="badge badge-gold">⏱️ SATURDAY, APRIL 4, 2026 10AM – 5PM • LONG WEEKEND</span>
+      </div>
+
+      <div class="badges">
+        <span class="badge badge-red">🔞 19+ Only — Valid ID Required</span>
+      </div>
+
+  
+      <div class="cta-tagline">BIGGER. LOUDER. WILDER.</div>
+
+      <button class="btn-main" onclick="openEB()" style="margin-top:8px;">
+        🎟 SECURE YOUR TICKET NOW — BEFORE THE NEXT PRICE JUMP!
+      </button>
+
+    </div>
+  </div>
+
+  <div class="rainbow"></div>
+
+
+  <!-- ══ FESTIVAL HIGHLIGHTS ══ -->
+  <div class="card card-full" style="width:100%;">
+    <div class="card-body-lg">
+      <div class="sec-title">FESTIVAL HIGHLIGHTS</div>
+      <div class="slider-wrap">
+        <div class="slider-track" id="sliderTrack">
+          <div class="slide"><img src="1.png" alt="Festival Highlight 1" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="2.png" alt="Festival Highlight 2" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="3.png" alt="Festival Highlight 3" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="4.png" alt="Festival Highlight 4" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="5.png" alt="Festival Highlight 5" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="6.png" alt="Festival Highlight 6" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="7.png" alt="Festival Highlight 7" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="8.png" alt="Festival Highlight 8" style="width:100%; height:100%; object-fit:cover;"></div>
+        </div>
+      </div>
+      <div class="sl-controls">
+        <button class="sl-btn" id="prevBtn">&#8592;</button>
+        <div class="sl-dots">
+          <button class="dot on" data-i="0"></button>
+          <button class="dot" data-i="1"></button>
+          <button class="dot" data-i="2"></button>
+          <button class="dot" data-i="3"></button>
+          <button class="dot" data-i="4"></button>
+          <button class="dot" data-i="5"></button>
+          <button class="dot" data-i="6"></button>
+          <button class="dot" data-i="7"></button>
+        </div>
+        <button class="sl-btn" id="nextBtn">&#8594;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rainbow"></div>
+
+
+
+  <!-- ══ SPOSNERSHIP ══ -->
+  <div class="card card-full" style="width:100%;">
+    <div class="card-body-lg">
+      <div class="sec-title">SPONSERSHIPS</div>
+      <div class="slider-wrap">
+        <div class="slider-track" id="sliderTrack">
+          <div class="slide"><img src="Time date location.png" alt="Festival Highlight 1" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="footer.jpeg" alt="Festival Highlight 2" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="Time date location.png" alt="Festival Highlight 3" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="footer.jpeg" alt="Festival Highlight 4" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="Time date location.png" alt="Festival Highlight 5" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="footer.jpeg" alt="Festival Highlight 6" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="Time date location.png" alt="Festival Highlight 7" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="footer.jpeg" alt="Festival Highlight 8" style="width:100%; height:100%; object-fit:cover;"></div>
+        </div>
+      </div>
+      <div class="sl-controls">
+        <button class="sl-btn" id="prevBtn">&#8592;</button>
+        <div class="sl-dots">
+          <button class="dot on" data-i="0"></button>
+          <button class="dot" data-i="1"></button>
+          <button class="dot" data-i="2"></button>
+          <button class="dot" data-i="3"></button>
+          <button class="dot" data-i="4"></button>
+          <button class="dot" data-i="5"></button>
+          <button class="dot" data-i="6"></button>
+          <button class="dot" data-i="7"></button>
+        </div>
+        <button class="sl-btn" id="nextBtn">&#8594;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rainbow"></div>
+
+
+  <!-- ══ ARTIST LINEUP ══ -->
+  <div class="card card-full" style="width:100%;">
+    <div class="card-body-lg">
+      <div class="sec-title">ARTIST LINEUP</div>
+      <div class="slider-wrap">
+        <div class="slider-track" id="sliderTrack">
+          <div class="slide"><img src="Time date location.png" alt="Festival Highlight 1" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="footer.jpeg" alt="Festival Highlight 2" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="Time date location.png" alt="Festival Highlight 3" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="footer.jpeg" alt="Festival Highlight 4" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="Time date location.png" alt="Festival Highlight 5" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="footer.jpeg" alt="Festival Highlight 6" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="Time date location.png" alt="Festival Highlight 7" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="slide"><img src="footer.jpeg" alt="Festival Highlight 8" style="width:100%; height:100%; object-fit:cover;"></div>
+        </div>
+      </div>
+      <div class="sl-controls">
+        <button class="sl-btn" id="prevBtn">&#8592;</button>
+        <div class="sl-dots">
+          <button class="dot on" data-i="0"></button>
+          <button class="dot" data-i="1"></button>
+          <button class="dot" data-i="2"></button>
+          <button class="dot" data-i="3"></button>
+          <button class="dot" data-i="4"></button>
+          <button class="dot" data-i="5"></button>
+          <button class="dot" data-i="6"></button>
+          <button class="dot" data-i="7"></button>
+        </div>
+        <button class="sl-btn" id="nextBtn">&#8594;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rainbow"></div>
+
+
+  <!-- ══ FAQ ══ -->
+  <div class="card card-wide" style="width:100%;">
+    <div class="card-body-lg">
+      <div class="sec-title">FAQs</div>
+
+      <div class="faq-item">
+        <button class="faq-q">What should I wear?<span class="faq-ico">+</span></button>
+        <div class="faq-a">Wear white or light-colored clothes — the Holi colors look incredible on white! Choose outfits you don't mind getting colorful. Comfortable footwear is a must. Our colors are herbal and skin-safe, but wearing older clothes is always a smart move.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Are the Holi colors safe for skin and hair?<span class="faq-ico">+</span></button>
+        <div class="faq-a">Yes! We use 100% herbal, plant-based Holi colors that are safe for skin and hair. They're non-toxic and wash off easily. We recommend applying coconut oil to your skin and hair beforehand to help the colors rinse out even more easily after the event.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">How do I get a discount on tickets?<span class="faq-ico">+</span></button>
+        <div class="faq-a">If you are a group of 5 or 10 you will get discounted tickets. Save more as a group - <a href="javascript:void(0);" onclick="openEB()" style="display:inline-block; padding:6px 14px; background:linear-gradient(135deg,#c2006b 0%,#ff2d78 50%,#ff1493 100%); color:#fff; font-weight:700; text-decoration:none; border-radius:20px; font-size:12px; letter-spacing:0.5px; cursor:pointer;">Buy Now</a> to access discounted tickets.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">What is the age requirement?<span class="faq-ico">+</span></button>
+        <div class="faq-a">This is a <strong style="color:#ffd000">19+ event</strong>. Valid government-issued ID is required at the door. Please ensure all members of your group meet the age requirement before purchasing tickets. No exceptions will be made at the venue.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Do I need physical IDs?<span class="faq-ico">+</span></button>
+        <div class="faq-a"><strong style="color:#ffd000">2 pieces of physical ID</strong> are mandatory to attend the festival. Digital IDs will not be accepted. Please bring valid government-issued identification.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Where is the venue and is there parking?<span class="faq-ico">+</span></button>
+        <div class="faq-a">The event is at <strong style="color:#ffd000">Westfield Country Club, 7778 152 St, Surrey, BC V3S 3M4</strong>. The venue offers effortless parking — no stress getting in and out. The location is easily accessible from across the Lower Mainland.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="rainbow"></div>
+
+
+  
+
+  <!-- ══ FOOTER ══ -->
+  <div class="card" style="width:100%;max-width:620px;">
+    <div class="card-body-lg">
+      <div class="footer-sub" style="font-size: clamp(24px, 5vw, 42px); margin-bottom: 20px;">CONTACT US</div>
+      
+      <!-- Social Media Icons -->
+      <div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 24px;">
+        <a href="https://www.instagram.com/chandigarhclubnight/" target="_blank" rel="noopener" aria-label="Instagram" style="transition: transform 0.3s;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));">
+            <defs>
+              <linearGradient id="ig-footer-linear" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#515BD4"/>
+                <stop offset="25%" stop-color="#8134AF"/>
+                <stop offset="50%" stop-color="#DD2A7B"/>
+                <stop offset="75%" stop-color="#F58529"/>
+                <stop offset="100%" stop-color="#FEDA77"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="20" height="20" rx="5.5" ry="5.5" fill="url(#ig-footer-linear)"/>
+            <path d="M16 3H8C5.24 3 3 5.24 3 8v8c0 2.76 2.24 5 5 5h8c2.76 0 5-2.24 5-5V8c0-2.76-2.24-5-5-5zm3.5 13c0 1.93-1.57 3.5-3.5 3.5H8c-1.93 0-3.5-1.57-3.5-3.5V8c0-1.93 1.57-3.5 3.5-3.5h8c1.93 0 3.5 1.57 3.5 3.5v8z" fill="#fff"/>
+            <circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.5"/>
+            <circle cx="16.5" cy="7.5" r="0.9" fill="#fff"/>
+          </svg>
+        </a>
+        
+        <a href="https://wa.me/message/3YAWKNPJXAUIO1" target="_blank" rel="noopener" aria-label="WhatsApp" style="transition: transform 0.3s;">
+          <svg width="48" height="48" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));">
+            <circle cx="12" cy="12" r="10" fill="#25D366"/>
+            <path fill="#fff" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.46-.01z"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Footer Image -->
+      <div style="margin-bottom: 24px; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.4);">
+        <img src="footer.png" alt="BC's Biggest Holi Festival Footer" style="width: 100%; height: auto; display: block;" />
+      </div>
+
+     
+      <p class="footer-copy">
+        © 2026 Chandigarh Club Night · Arrow Events
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ EVENTBRITE SCRIPT ══ -->
+<script src="https://www.eventbrite.ca/static/widgets/eb_widgets.js"></script>
+
+<script>
+/* ── EVENTBRITE MODAL ── */
+var ebLoaded = false;
+
+function openEB() {
+  document.getElementById('ebOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (!ebLoaded) {
+    ebLoaded = true;
+    try {
+      var exampleCallback = function() { console.log('Order complete!'); };
+      window.EBWidgets.createWidget({
+        widgetType: 'checkout',
+        eventId: '1983417266436',
+        iframeContainerId: 'eventbrite-widget-container-1983417266436',
+        iframeContainerHeight: 425,
+        themeSettings: {
+          brandColor: '#D1410C',
+          fontColor: '#000000',
+          background: '#FFFFFF',
+        },
+        onOrderComplete: exampleCallback
+      });
+    } catch(e) {
+      document.getElementById('eventbrite-widget-container-1983417266436').innerHTML =
+        '<div style="text-align:center;padding:30px;"><a href="https://www.eventbrite.ca/e/bcs-biggest-holi-fest-2026-tickets-1983417266436?aff=MainIGBIO" target="_blank" style="color:#ffd000;font-size:17px;font-weight:700;text-decoration:none;">🎟 Buy Tickets on Eventbrite →</a></div>';
+    }
+  }
+}
+
+function closeEB(e) {
+  if (e && e.target === document.getElementById('ebOverlay')) {
+    forceClose();
+  }
+}
+
+function forceClose() {
+  document.getElementById('ebOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') forceClose();
+});
+
+/* ── SLIDER_TRACK ── */
+const track=document.getElementById('sliderTrack');
+const dots=document.querySelectorAll('.dot');
+let cur=0,total=8,timer;
+function goTo(n){
+  cur=(n+total)%total;
+  track.style.transform=`translateX(-${cur*100}%)`;
+  dots.forEach((d,i)=>d.classList.toggle('on',i===cur));
+}
+document.getElementById('nextBtn').onclick=()=>{goTo(cur+1);reset();};
+document.getElementById('prevBtn').onclick=()=>{goTo(cur-1);reset();};
+dots.forEach(d=>d.addEventListener('click',()=>{goTo(+d.dataset.i);reset();}));
+function reset(){clearInterval(timer);timer=setInterval(()=>goTo(cur+1),4500);}
+reset();
+let sx=0;
+track.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+track.addEventListener('touchend',e=>{
+  const dx=sx-e.changedTouches[0].clientX;
+  if(Math.abs(dx)>50){dx>0?goTo(cur+1):goTo(cur-1);reset();}
+});
+
+/* ── FAQ ── */
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement;
+    const was=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!was) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
